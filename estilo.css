@@ -6,6 +6,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 body {
@@ -13,6 +14,11 @@ body {
     background-color: #fff0d9;
     color: #3d2222;
     line-height: 1.5;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
 }
 
 .limpar {
@@ -84,6 +90,7 @@ nav ul li a {
     padding: 8px 11px;
     border-radius: 8px;
     border: 1px solid transparent;
+    display: inline-block;
 }
 
 nav ul li a:hover,
@@ -140,7 +147,7 @@ main.container-principal {
     border: 2px solid #693f3f;
     border-radius: 12px;
     padding: 18px;
-    height: 92px;
+    min-height: 92px;
 }
 
 #resumo-rapido .card-indicador:nth-child(4) {
@@ -394,6 +401,7 @@ main.container-principal {
     border-radius: 6px;
     font-size: 12px;
     font-weight: bold;
+    display: inline-block;
 }
 
 .tag-ok {
@@ -403,6 +411,7 @@ main.container-principal {
     border-radius: 6px;
     font-size: 12px;
     font-weight: bold;
+    display: inline-block;
 }
 
 .btn-consumir {
@@ -492,6 +501,7 @@ main.container-principal {
     border-radius: 6px;
     font-size: 12px;
     font-weight: bold;
+    display: inline-block;
 }
 
 .status-pago {
@@ -501,6 +511,7 @@ main.container-principal {
     border-radius: 6px;
     font-size: 12px;
     font-weight: bold;
+    display: inline-block;
 }
 
 .btn-pagar {
@@ -540,6 +551,7 @@ main.container-principal {
     font-weight: bold;
     padding: 4px 10px;
     border-radius: 12px;
+    display: inline-block;
 }
 
 .btn-remover-recado {
@@ -576,4 +588,205 @@ footer {
     padding: 20px;
     font-size: 13px;
     margin-top: 20px;
+}
+
+/* Telas grandes (monitores amplos) */
+@media (min-width: 1400px) {
+    .container-topo,
+    main.container-principal {
+        max-width: 1320px;
+    }
+}
+
+/* Telas médias / tablets / telas pequenas de notebook */
+@media (max-width: 1024px) {
+    .area-marca {
+        width: 30%;
+    }
+
+    nav {
+        width: 48%;
+        margin-top: 6px;
+    }
+
+    .area-morador {
+        width: 22%;
+    }
+
+    nav ul li a {
+        padding: 7px 8px;
+        font-size: 12px;
+    }
+
+    .card-indicador {
+        width: 49%;
+        margin-right: 2%;
+        margin-bottom: 14px;
+    }
+
+    #resumo-rapido .card-indicador:nth-child(2n) {
+        margin-right: 0;
+    }
+
+    #resumo-rapido .card-indicador:nth-child(4) {
+        margin-right: 0;
+    }
+
+    .texto-ocr-imagem {
+        width: calc(100% - 136px);
+    }
+
+    .form-grade-5 input,
+    .form-grade-5 select,
+    .form-grade-5 button {
+        width: 49%;
+        margin-right: 2%;
+        margin-bottom: 10px;
+    }
+
+    .form-grade-5 input:nth-child(2n),
+    .form-grade-5 select:nth-child(2n),
+    .form-grade-5 button:last-of-type {
+        margin-right: 0;
+    }
+
+    .form-grade-4 input,
+    .form-grade-4 select,
+    .form-grade-4 button {
+        width: 49%;
+        margin-right: 2%;
+        margin-bottom: 10px;
+    }
+
+    .form-grade-4 input:nth-child(2n),
+    .form-grade-4 select:nth-child(2n),
+    .form-grade-4 button:last-of-type {
+        margin-right: 0;
+    }
+}
+
+/* Tablets verticais e telas compactas */
+@media (max-width: 768px) {
+    header#barra-superior {
+        position: static;
+    }
+
+    .area-marca,
+    nav,
+    .area-morador {
+        float: none;
+        width: 100%;
+        text-align: center;
+        margin-top: 0;
+    }
+
+    .area-marca {
+        margin-bottom: 10px;
+    }
+
+    .logo-img {
+        float: none;
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 10px;
+    }
+
+    .texto-marca {
+        display: inline-block;
+        vertical-align: middle;
+        text-align: left;
+    }
+
+    nav {
+        margin-bottom: 10px;
+    }
+
+    nav ul li {
+        margin: 3px 2px;
+    }
+
+    .coluna-metade,
+    .coluna-terco {
+        float: none;
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 16px;
+    }
+
+    .altura-igual {
+        min-height: auto;
+    }
+
+    .card-receita {
+        margin-bottom: 16px;
+    }
+
+    .foto-nota-fiscal {
+        float: none;
+        display: block;
+        margin-right: 0;
+        margin-bottom: 12px;
+    }
+
+    .texto-ocr-imagem {
+        float: none;
+        width: 100%;
+    }
+
+    .tabela-sistema {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Celulares */
+@media (max-width: 540px) {
+    .container-topo,
+    main.container-principal {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .painel-box {
+        padding: 16px;
+    }
+
+    .badge-topo {
+        float: none;
+        display: inline-block;
+        margin-top: 8px;
+    }
+
+    .card-indicador {
+        float: none;
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 12px;
+        padding: 14px;
+    }
+
+    .form-grade-5 input,
+    .form-grade-5 select,
+    .form-grade-5 button,
+    .form-grade-4 input,
+    .form-grade-4 select,
+    .form-grade-4 button {
+        float: none;
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+
+    .form-grade-5 button:last-of-type,
+    .form-grade-4 button:last-of-type {
+        margin-bottom: 0;
+    }
+
+    .tabela-sistema th,
+    .tabela-sistema td {
+        padding: 10px 8px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
 }
