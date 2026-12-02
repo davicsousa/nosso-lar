@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Lar - Contas e Split Proporcional</title>
+    <link rel="shortcut icon" href="imagens/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <header id="barra-superior">
+        <div class="container-topo">
+            <div class="area-marca">
+                <img src="imagens/logo.png" alt="Logo Nosso Lar" class="logo-img">
+                <div class="texto-marca">
+                    <h1>Nosso Lar</h1>
+                    <span>Apto 402 &bull; 3 Moradores</span>
+                </div>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="bi bi-house-door-fill"></i> Início</a></li>
+                    <li><a href="despensa.html"><i class="bi bi-basket2-fill"></i> Despensa</a></li>
+                    <li><a href="contas.html" class="ativo"><i class="bi bi-receipt-cutoff"></i> Contas</a></li>
+                    <li><a href="poupanca.html"><i class="bi bi-piggy-bank-fill"></i> Poupança</a></li>
+                    <li><a href="mural.html"><i class="bi bi-pin-angle-fill"></i> Mural</a></li>
+                </ul>
+            </nav>
+
+            <div class="area-morador">
+                <img src="imagens/ana-laura.jpg" alt="Ana Laura" class="foto-avatar">
+                <span>Olá, <strong>Ana Laura</strong></span>
+            </div>
+            <div class="limpar"></div>
+        </div>
+    </header>
+
+    <main class="container-principal">
+
+        <section class="painel-box">
+            <div class="cabecalho-painel">
+                <h2><i class="bi bi-qr-code-scan"></i> Lançar Nota Fiscal & Split Proporcional</h2>
+                <span class="badge-topo">Divisão Automática</span>
+            </div>
+
+            <div class="box-ocr-imagem">
+                <img src="imagens/nota-fiscal.jpg" alt="Cupom Fiscal OCR" class="foto-nota-fiscal">
+                <div class="texto-ocr-imagem">
+                    <h3><i class="bi bi-check-circle-fill"></i> Leitura Automática de Cupom Fiscal (OCR)</h3>
+                    <p>Último cupom escaneado: <strong>Supermercado Atacadão</strong> &bull; Total identificado: <strong>R$ 253,50</strong>.</p>
+                    <p>Preencha abaixo para lançar um novo rateio proporcional entre Ana Laura, Luisa e Davi.</p>
+                </div>
+                <div class="limpar"></div>
+            </div>
+
+            <form id="form-compra" class="form-grade-4">
+                <input type="text" id="compra-desc" placeholder="Local ou descrição (ex: Mercado Dia)" required>
+                <input type="number" id="compra-valor" placeholder="Valor Total (R$)" step="0.01" required>
+                <select id="compra-tipo">
+                    <option value="3">Uso Comum (Ana Laura, Luisa e Davi)</option>
+                    <option value="2">Dividir entre 2 moradores</option>
+                    <option value="1">Apenas 1 morador</option>
+                </select>
+                <button type="submit"><i class="bi bi-scissors"></i> Calcular Split</button>
+                <div class="limpar"></div>
+            </form>
+
+            <div id="resultado-split" class="aviso-split">
+                Preencha o formulário acima para calcular e lançar a divisão proporcional na tabela abaixo.
+            </div>
+        </section>
+
+        <section class="painel-box">
+            <div class="cabecalho-painel">
+                <h2><i class="bi bi-people-fill"></i> Controle de Pagamentos dos Colegas</h2>
+                <span class="badge-topo">Mês Atual</span>
+            </div>
+            <p class="texto-apoio">Acompanhe quem já quitou sua parte das compras compartilhadas e contas fixas.</p>
+
+            <table class="tabela-sistema">
+                <thead>
+                    <tr>
+                        <th>Morador</th>
+                        <th>Itens / Descrição</th>
+                        <th>Valor a Pagar</th>
+                        <th>Status</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-pagamentos">
+                    <tr>
+                        <td>
+                            <img src="imagens/ana-laura.jpg" alt="Ana Laura" class="foto-mini-avatar">
+                            <strong>Ana Laura</strong>
+                        </td>
+                        <td>Feira + Produtos de Limpeza</td>
+                        <td>R$ 84,50</td>
+                        <td><span class="status-pendente">Pendente</span></td>
+                        <td><button class="btn-pagar" onclick="alternarPagamento(this)">Marcar Pago</button></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <img src="imagens/luisa.jpg" alt="Luisa" class="foto-mini-avatar">
+                            <strong>Luisa</strong>
+                        </td>
+                        <td>Feira + Produtos de Limpeza</td>
+                        <td>R$ 84,50</td>
+                        <td><span class="status-pago">Pago</span></td>
+                        <td><button class="btn-pagar pago" onclick="alternarPagamento(this)">Confirmado</button></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <img src="imagens/davi.jpg" alt="Davi" class="foto-mini-avatar">
+                            <strong>Davi</strong>
+                        </td>
+                        <td>Feira + Limpeza + Carnes</td>
+                        <td>R$ 132,00</td>
+                        <td><span class="status-pago">Pago</span></td>
+                        <td><button class="btn-pagar pago" onclick="alternarPagamento(this)">Confirmado</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Nosso Lar &copy; 2026 &bull; Ana Laura, Luisa e Davi</p>
+    </footer>
+
+    <script>
+        document.getElementById('form-compra').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const desc = document.getElementById('compra-desc').value;
+            const valor = parseFloat(document.getElementById('compra-valor').value);
+            const qtdPessoas = parseInt(document.getElementById('compra-tipo').value);
+            const valorPorPessoa = (valor / qtdPessoas).toFixed(2).replace('.', ',');
+
+            document.getElementById('resultado-split').innerHTML = 
+                `<strong>Compra lançada:</strong> "${desc}" (Total: R$ ${valor.toFixed(2).replace('.', ',')}) &rarr; Cada participante paga <strong>R$ ${valorPorPessoa}</strong>.`;
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><img src="imagens/logo.png" alt="Rateio" class="foto-mini-avatar"> <strong>Rateio (${qtdPessoas} mor.)</strong></td>
+                <td>${desc}</td>
+                <td>R$ ${valorPorPessoa} / cada</td>
+                <td><span class="status-pendente">Pendente</span></td>
+                <td><button class="btn-pagar" onclick="alternarPagamento(this)">Marcar Pago</button></td>
+            `;
+            document.getElementById('lista-pagamentos').prepend(tr);
+            this.reset();
+        });
+
+        function alternarPagamento(botao) {
+            const celulaStatus = botao.parentElement.previousElementSibling;
+            if (botao.classList.contains('pago')) {
+                botao.classList.remove('pago');
+                botao.innerText = 'Marcar Pago';
+                celulaStatus.innerHTML = '<span class="status-pendente">Pendente</span>';
+            } else {
+                botao.classList.add('pago');
+                botao.innerText = 'Confirmado';
+                celulaStatus.innerHTML = '<span class="status-pago">Pago</span>';
+            }
+        }
+    </script>
+
+</body>
+</html>

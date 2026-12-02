@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Lar - Poupança da Casa</title>
+    <link rel="shortcut icon" href="imagens/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <header id="barra-superior">
+        <div class="container-topo">
+            <div class="area-marca">
+                <img src="imagens/logo.png" alt="Logo Nosso Lar" class="logo-img">
+                <div class="texto-marca">
+                    <h1>Nosso Lar</h1>
+                    <span>Apto 402 &bull; 3 Moradores</span>
+                </div>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="bi bi-house-door-fill"></i> Início</a></li>
+                    <li><a href="despensa.html"><i class="bi bi-basket2-fill"></i> Despensa</a></li>
+                    <li><a href="contas.html"><i class="bi bi-receipt-cutoff"></i> Contas</a></li>
+                    <li><a href="poupanca.html" class="ativo"><i class="bi bi-piggy-bank-fill"></i> Poupança</a></li>
+                    <li><a href="mural.html"><i class="bi bi-pin-angle-fill"></i> Mural</a></li>
+                </ul>
+            </nav>
+
+            <div class="area-morador">
+                <img src="imagens/ana-laura.jpg" alt="Ana Laura" class="foto-avatar">
+                <span>Olá, <strong>Ana Laura</strong></span>
+            </div>
+            <div class="limpar"></div>
+        </div>
+    </header>
+
+    <main class="container-principal">
+
+        <section class="grade-simetrica-2">
+
+            <div class="coluna-metade">
+                <div class="painel-box altura-igual">
+                    <div class="cabecalho-painel">
+                        <h2><i class="bi bi-piggy-bank-fill"></i> Caixinha Coletiva</h2>
+                        <span class="badge-topo">Meta: R$ 1.000,00</span>
+                    </div>
+                    <p class="texto-apoio">Fundo de reserva da república para imprevistos, gás, reparos e compras grandes.</p>
+
+                    <div class="caixa-saldo-poupanca">
+                        <span>Saldo Total Guardado</span>
+                        <strong id="display-poupanca">R$ 450,00</strong>
+                    </div>
+
+                    <form id="form-poupanca" class="form-bloco">
+                        <select id="poup-morador" required>
+                            <option value="Ana Laura">Ana Laura</option>
+                            <option value="Luisa">Luisa</option>
+                            <option value="Davi">Davi</option>
+                        </select>
+                        <input type="text" id="poup-motivo" placeholder="Motivo (ex: Cota mensal, Gás)" required>
+                        <input type="number" id="poup-valor" placeholder="Valor do depósito (R$)" step="0.01" required>
+                        <button type="submit"><i class="bi bi-arrow-up-circle"></i> Fazer Depósito</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="coluna-metade">
+                <div class="painel-box altura-igual">
+                    <div class="cabecalho-painel">
+                        <h2><i class="bi bi-clock-history"></i> Histórico de Depósitos</h2>
+                        <span class="badge-topo">Transparência</span>
+                    </div>
+                    <p class="texto-apoio">Registro de todas as contribuições feitas por Ana Laura, Luisa e Davi.</p>
+
+                    <table class="tabela-sistema">
+                        <thead>
+                            <tr>
+                                <th>Morador</th>
+                                <th>Motivo</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historico-poupanca">
+                            <tr>
+                                <td>
+                                    <img src="imagens/luisa.jpg" alt="Luisa" class="foto-mini-avatar">
+                                    <strong>Luisa</strong>
+                                </td>
+                                <td>Cota mensal novembro</td>
+                                <td><span class="status-pago">+ R$ 150,00</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <img src="imagens/ana-laura.jpg" alt="Ana Laura" class="foto-mini-avatar">
+                                    <strong>Ana Laura</strong>
+                                </td>
+                                <td>Cota mensal novembro</td>
+                                <td><span class="status-pago">+ R$ 150,00</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <img src="imagens/davi.jpg" alt="Davi" class="foto-mini-avatar">
+                                    <strong>Davi</strong>
+                                </td>
+                                <td>Cota mensal novembro</td>
+                                <td><span class="status-pago">+ R$ 150,00</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="limpar"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Nosso Lar &copy; 2026 &bull; Ana Laura, Luisa e Davi</p>
+    </footer>
+
+    <script>
+        let totalPoupanca = 450.00;
+
+        const fotosMoradores = {
+            'Ana Laura': 'imagens/ana-laura.jpg',
+            'Luisa': 'imagens/luisa.jpg',
+            'Davi': 'imagens/davi.jpg'
+        };
+
+        document.getElementById('form-poupanca').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const morador = document.getElementById('poup-morador').value;
+            const motivo = document.getElementById('poup-motivo').value;
+            const valor = parseFloat(document.getElementById('poup-valor').value);
+            totalPoupanca += valor;
+
+            document.getElementById('display-poupanca').innerText = 'R$ ' + totalPoupanca.toFixed(2).replace('.', ',');
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><img src="${fotosMoradores[morador]}" alt="${morador}" class="foto-mini-avatar"> <strong>${morador}</strong></td>
+                <td>${motivo}</td>
+                <td><span class="status-pago">+ R$ ${valor.toFixed(2).replace('.', ',')}</span></td>
+            `;
+            document.getElementById('historico-poupanca').prepend(tr);
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>

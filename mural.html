@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Lar - Mural de Recados</title>
+    <link rel="shortcut icon" href="imagens/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <header id="barra-superior">
+        <div class="container-topo">
+            <div class="area-marca">
+                <img src="imagens/logo.png" alt="Logo Nosso Lar" class="logo-img">
+                <div class="texto-marca">
+                    <h1>Nosso Lar</h1>
+                    <span>Apto 402 &bull; 3 Moradores</span>
+                </div>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="bi bi-house-door-fill"></i> Início</a></li>
+                    <li><a href="despensa.html"><i class="bi bi-basket2-fill"></i> Despensa</a></li>
+                    <li><a href="contas.html"><i class="bi bi-receipt-cutoff"></i> Contas</a></li>
+                    <li><a href="poupanca.html"><i class="bi bi-piggy-bank-fill"></i> Poupança</a></li>
+                    <li><a href="mural.html" class="ativo"><i class="bi bi-pin-angle-fill"></i> Mural</a></li>
+                </ul>
+            </nav>
+
+            <div class="area-morador">
+                <img src="imagens/ana-laura.jpg" alt="Ana Laura" class="foto-avatar">
+                <span>Olá, <strong>Ana Laura</strong></span>
+            </div>
+            <div class="limpar"></div>
+        </div>
+    </header>
+
+    <main class="container-principal">
+
+        <section class="painel-box">
+            <div class="cabecalho-painel">
+                <h2><i class="bi bi-pin-angle-fill"></i> Novo Aviso no Mural da Casa</h2>
+                <span class="badge-topo">Comunicação Interna</span>
+            </div>
+            <p class="texto-apoio">Fixe recados, horários de visitas, avisos de manutenção ou lembretes de limpeza para Ana Laura, Luisa e Davi.</p>
+
+            <form id="form-mural" class="form-grade-4">
+                <select id="mural-autor" required>
+                    <option value="Ana Laura">Morador: Ana Laura</option>
+                    <option value="Luisa">Morador: Luisa</option>
+                    <option value="Davi">Morador: Davi</option>
+                </select>
+                <select id="mural-categoria" required>
+                    <option value="Aviso Geral">Aviso Geral</option>
+                    <option value="Limpeza & Organização">Limpeza & Organização</option>
+                    <option value="Visitas & Eventos">Visitas & Eventos</option>
+                    <option value="Manutenção & Contas">Manutenção & Contas</option>
+                </select>
+                <input type="text" id="mural-texto" placeholder="Digite sua mensagem para a casa..." required>
+                <button type="submit"><i class="bi bi-send-fill"></i> Fixar no Mural</button>
+                <div class="limpar"></div>
+            </form>
+        </section>
+
+        <section class="painel-box">
+            <div class="cabecalho-painel">
+                <h2><i class="bi bi-chat-square-quote-fill"></i> Recados Fixados</h2>
+                <span class="badge-topo" id="total-recados">4 recados ativos</span>
+            </div>
+
+            <div id="grade-mural" class="grade-simetrica-2">
+
+                <div class="coluna-metade">
+                    <div class="card-recado-mural">
+                        <div class="topo-recado">
+                            <span class="tag-categoria">Limpeza & Organização</span>
+                            <button class="btn-remover-recado" onclick="removerRecado(this)" title="Remover recado"><i class="bi bi-x-lg"></i></button>
+                        </div>
+                        <p class="mensagem-recado">Pessoal, não esqueçam que sábado de manhã vamos fazer faxina geral na sala, cozinha e banheiro!</p>
+                        <div class="rodape-recado">
+                            <img src="imagens/ana-laura.jpg" alt="Ana Laura" class="foto-mini-avatar">
+                            <span>Postado por <strong>Ana Laura</strong> &bull; Hoje, 15:40</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="coluna-metade">
+                    <div class="card-recado-mural">
+                        <div class="topo-recado">
+                            <span class="tag-categoria">Manutenção & Contas</span>
+                            <button class="btn-remover-recado" onclick="removerRecado(this)" title="Remover recado"><i class="bi bi-x-lg"></i></button>
+                        </div>
+                        <p class="mensagem-recado">Gente, o técnico da internet vem amanhã às 10h para trocar o roteador. Alguém vai estar em casa para receber?</p>
+                        <div class="rodape-recado">
+                            <img src="imagens/luisa.jpg" alt="Luisa" class="foto-mini-avatar">
+                            <span>Postado por <strong>Luisa</strong> &bull; Hoje, 14:20</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="coluna-metade">
+                    <div class="card-recado-mural">
+                        <div class="topo-recado">
+                            <span class="tag-categoria">Aviso Geral</span>
+                            <button class="btn-remover-recado" onclick="removerRecado(this)" title="Remover recado"><i class="bi bi-x-lg"></i></button>
+                        </div>
+                        <p class="mensagem-recado">Comprei detergente, esponja e saco de lixo no mercado hoje, já lancei tudo dividido certinho na aba de Contas!</p>
+                        <div class="rodape-recado">
+                            <img src="imagens/davi.jpg" alt="Davi" class="foto-mini-avatar">
+                            <span>Postado por <strong>Davi</strong> &bull; Ontem, 21:05</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="coluna-metade">
+                    <div class="card-recado-mural">
+                        <div class="topo-recado">
+                            <span class="tag-categoria">Visitas & Eventos</span>
+                            <button class="btn-remover-recado" onclick="removerRecado(this)" title="Remover recado"><i class="bi bi-x-lg"></i></button>
+                        </div>
+                        <p class="mensagem-recado">Sexta-feira à noite minha prima vem jantar aqui com a gente. Vou fazer lasanha para todo mundo!</p>
+                        <div class="rodape-recado">
+                            <img src="imagens/ana-laura.jpg" alt="Ana Laura" class="foto-mini-avatar">
+                            <span>Postado por <strong>Ana Laura</strong> &bull; Ontem, 18:30</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="limpar"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Nosso Lar &copy; 2026 &bull; Ana Laura, Luisa e Davi</p>
+    </footer>
+
+    <script>
+        const fotosMoradores = {
+            'Ana Laura': 'imagens/ana-laura.jpg',
+            'Luisa': 'imagens/luisa.jpg',
+            'Davi': 'imagens/davi.jpg'
+        };
+
+        function atualizarContador() {
+            const qtd = document.querySelectorAll('.card-recado-mural').length;
+            document.getElementById('total-recados').innerText = qtd + ' recados ativos';
+        }
+
+        document.getElementById('form-mural').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const autor = document.getElementById('mural-autor').value;
+            const categoria = document.getElementById('mural-categoria').value;
+            const texto = document.getElementById('mural-texto').value;
+
+            const col = document.createElement('div');
+            col.className = 'coluna-metade';
+            col.innerHTML = `
+                <div class="card-recado-mural">
+                    <div class="topo-recado">
+                        <span class="tag-categoria">${categoria}</span>
+                        <button class="btn-remover-recado" onclick="removerRecado(this)" title="Remover recado"><i class="bi bi-x-lg"></i></button>
+                    </div>
+                    <p class="mensagem-recado">${texto}</p>
+                    <div class="rodape-recado">
+                        <img src="${fotosMoradores[autor]}" alt="${autor}" class="foto-mini-avatar">
+                        <span>Postado por <strong>${autor}</strong> &bull; Agora mesmo</span>
+                    </div>
+                </div>
+            `;
+            document.getElementById('grade-mural').prepend(col);
+            atualizarContador();
+            this.reset();
+        });
+
+        function removerRecado(botao) {
+            botao.closest('.coluna-metade').remove();
+            atualizarContador();
+        }
+    </script>
+
+</body>
+</html>

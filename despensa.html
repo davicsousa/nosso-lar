@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Lar - Despensa e Salva-Despensa</title>
+    <link rel="shortcut icon" href="imagens/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <header id="barra-superior">
+        <div class="container-topo">
+            <div class="area-marca">
+                <img src="imagens/logo.png" alt="Logo Nosso Lar" class="logo-img">
+                <div class="texto-marca">
+                    <h1>Nosso Lar</h1>
+                    <span>Apto 402 &bull; 3 Moradores</span>
+                </div>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="bi bi-house-door-fill"></i> Início</a></li>
+                    <li><a href="despensa.html" class="ativo"><i class="bi bi-basket2-fill"></i> Despensa</a></li>
+                    <li><a href="contas.html"><i class="bi bi-receipt-cutoff"></i> Contas</a></li>
+                    <li><a href="poupanca.html"><i class="bi bi-piggy-bank-fill"></i> Poupança</a></li>
+                    <li><a href="mural.html"><i class="bi bi-pin-angle-fill"></i> Mural</a></li>
+                </ul>
+            </nav>
+
+            <div class="area-morador">
+                <img src="imagens/ana-laura.jpg" alt="Ana Laura" class="foto-avatar">
+                <span>Olá, <strong>Ana Laura</strong></span>
+            </div>
+            <div class="limpar"></div>
+        </div>
+    </header>
+
+    <main class="container-principal">
+
+        <section class="painel-box">
+            <div class="cabecalho-painel">
+                <h2><i class="bi bi-basket2-fill"></i> Inventário Partilhado da Despensa</h2>
+                <span class="badge-topo">Ordenado por Validade</span>
+            </div>
+            <p class="texto-apoio">Cadastre novos alimentos e acompanhe os itens próximos do vencimento no topo da tabela.</p>
+
+            <form id="form-item" class="form-grade-5">
+                <input type="text" id="item-nome" placeholder="Nome do produto" required>
+                <input type="text" id="item-qtd" placeholder="Quantidade (ex: 2 un)" required>
+                <input type="date" id="item-validade" required>
+                <select id="item-dono">
+                    <option value="Uso Comum">Uso Comum</option>
+                    <option value="Individual: Ana Laura">Individual: Ana Laura</option>
+                    <option value="Individual: Luisa">Individual: Luisa</option>
+                    <option value="Individual: Davi">Individual: Davi</option>
+                </select>
+                <button type="submit"><i class="bi bi-plus-lg"></i> Adicionar Item</button>
+                <div class="limpar"></div>
+            </form>
+
+            <table class="tabela-sistema">
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Produto</th>
+                        <th>Quantidade</th>
+                        <th>Validade</th>
+                        <th>Proprietário</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-despensa">
+                    <tr>
+                        <td><span class="tag-urgente">Vence em 2 dias</span></td>
+                        <td><strong>Iogurte Natural</strong></td>
+                        <td>2 potes</td>
+                        <td>20/11/2026</td>
+                        <td>Uso Comum</td>
+                        <td><button class="btn-consumir" onclick="removerLinha(this)">Consumir</button></td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag-urgente">Vence em 3 dias</span></td>
+                        <td><strong>Pão de Forma Integral</strong></td>
+                        <td>1 pacote</td>
+                        <td>21/11/2026</td>
+                        <td>Individual: Luisa</td>
+                        <td><button class="btn-consumir" onclick="removerLinha(this)">Consumir</button></td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag-ok">Em dia</span></td>
+                        <td><strong>Arroz Branco 5kg</strong></td>
+                        <td>1 pacote</td>
+                        <td>15/03/2027</td>
+                        <td>Uso Comum</td>
+                        <td><button class="btn-consumir" onclick="removerLinha(this)">Consumir</button></td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag-ok">Em dia</span></td>
+                        <td><strong>Café Torrado</strong></td>
+                        <td>500g</td>
+                        <td>10/02/2027</td>
+                        <td>Individual: Davi</td>
+                        <td><button class="btn-consumir" onclick="removerLinha(this)">Consumir</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="painel-box">
+            <div class="cabecalho-painel">
+                <h2><i class="bi bi-egg-fried"></i> Salva-Despensa (Receitas Inteligentes)</h2>
+                <span class="badge-topo">Evite Desperdício</span>
+            </div>
+            <p class="texto-apoio">Sugestões rápidas geradas a partir dos itens que estão perto de vencer na sua despensa:</p>
+
+            <div class="grade-simetrica-3">
+                <div class="coluna-terco">
+                    <div class="card-receita">
+                        <img src="imagens/receita1.jpg" alt="Panqueca de Iogurte" class="foto-receita">
+                        <h4>Panqueca de Iogurte</h4>
+                        <p><strong>Ingrediente alerta:</strong> Iogurte Natural</p>
+                        <p>Preparo: 15 minutos &bull; 2 porções</p>
+                    </div>
+                </div>
+
+                <div class="coluna-terco">
+                    <div class="card-receita">
+                        <img src="imagens/receita2.jpg" alt="Torrada Gratinada" class="foto-receita">
+                        <h4>Torrada Gratinada</h4>
+                        <p><strong>Ingrediente alerta:</strong> Pão de Forma</p>
+                        <p>Preparo: 10 minutos &bull; 3 porções</p>
+                    </div>
+                </div>
+
+                <div class="coluna-terco">
+                    <div class="card-receita">
+                        <img src="imagens/receita3.jpg" alt="Patê Cremoso Rápido" class="foto-receita">
+                        <h4>Patê Cremoso Rápido</h4>
+                        <p><strong>Ingrediente alerta:</strong> Iogurte + Pão</p>
+                        <p>Preparo: 5 minutos &bull; 4 porções</p>
+                    </div>
+                </div>
+                <div class="limpar"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Nosso Lar &copy; 2026 &bull; Ana Laura, Luisa e Davi</p>
+    </footer>
+
+    <script>
+        document.getElementById('form-item').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nome = document.getElementById('item-nome').value;
+            const qtd = document.getElementById('item-qtd').value;
+            const validade = document.getElementById('item-validade').value.split('-').reverse().join('/');
+            const dono = document.getElementById('item-dono').value;
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><span class="tag-ok">Novo</span></td>
+                <td><strong>${nome}</strong></td>
+                <td>${qtd}</td>
+                <td>${validade}</td>
+                <td>${dono}</td>
+                <td><button class="btn-consumir" onclick="removerLinha(this)">Consumir</button></td>
+            `;
+            document.getElementById('lista-despensa').appendChild(tr);
+            this.reset();
+        });
+
+        function removerLinha(botao) {
+            botao.parentElement.parentElement.remove();
+        }
+    </script>
+
+</body>
+</html>

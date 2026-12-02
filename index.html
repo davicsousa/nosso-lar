@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Lar - Painel Principal</title>
+    <link rel="shortcut icon" href="imagens/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <header id="barra-superior">
+        <div class="container-topo">
+            <div class="area-marca">
+                <img src="imagens/logo.png" alt="Logo Nosso Lar" class="logo-img">
+                <div class="texto-marca">
+                    <h1>Nosso Lar</h1>
+                    <span>Apto 402 &bull; 3 Moradores</span>
+                </div>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="ativo"><i class="bi bi-house-door-fill"></i> Início</a></li>
+                    <li><a href="despensa.html"><i class="bi bi-basket2-fill"></i> Despensa</a></li>
+                    <li><a href="contas.html"><i class="bi bi-receipt-cutoff"></i> Contas</a></li>
+                    <li><a href="poupanca.html"><i class="bi bi-piggy-bank-fill"></i> Poupança</a></li>
+                    <li><a href="mural.html"><i class="bi bi-pin-angle-fill"></i> Mural</a></li>
+                </ul>
+            </nav>
+
+            <div class="area-morador">
+                <img src="imagens/ana-laura.jpg" alt="Ana Laura" class="foto-avatar">
+                <span>Olá, <strong>Ana Laura</strong></span>
+            </div>
+            <div class="limpar"></div>
+        </div>
+    </header>
+
+    <main class="container-principal">
+
+        <section id="resumo-rapido">
+            <div class="card-indicador">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <div class="info-indicador">
+                    <span class="numero-indicador">2 itens</span>
+                    <p>Perto de vencer</p>
+                </div>
+            </div>
+
+            <div class="card-indicador">
+                <i class="bi bi-cash-coin"></i>
+                <div class="info-indicador">
+                    <span class="numero-indicador">R$ 84,50</span>
+                    <p>Seu saldo a pagar</p>
+                </div>
+            </div>
+
+            <div class="card-indicador">
+                <i class="bi bi-piggy-bank-fill"></i>
+                <div class="info-indicador">
+                    <span class="numero-indicador">R$ 450,00</span>
+                    <p>Poupança da casa</p>
+                </div>
+            </div>
+
+            <div class="card-indicador">
+                <i class="bi bi-pin-angle-fill"></i>
+                <div class="info-indicador">
+                    <span class="numero-indicador">4 recados</span>
+                    <p>Ativos no mural</p>
+                </div>
+            </div>
+            <div class="limpar"></div>
+        </section>
+
+        <section class="grade-simetrica-2">
+
+            <div class="coluna-metade">
+                <div class="painel-box">
+                    <div class="cabecalho-painel">
+                        <h2><i class="bi bi-basket2-fill"></i> Despensa & Salva-Despensa</h2>
+                    </div>
+                    <p class="texto-apoio">Controle de validade dos alimentos e sugestões automáticas de receitas.</p>
+                    <a href="despensa.html" class="btn-link">Abrir Despensa Completa &rarr;</a>
+                </div>
+            </div>
+
+            <div class="coluna-metade">
+                <div class="painel-box">
+                    <div class="cabecalho-painel">
+                        <h2><i class="bi bi-receipt-cutoff"></i> Contas & Split Proporcional</h2>
+                    </div>
+                    <p class="texto-apoio">Leitor OCR de notas fiscais, rateio automático e status de pagamento dos colegas.</p>
+                    <a href="contas.html" class="btn-link">Abrir Contas & Split &rarr;</a>
+                </div>
+            </div>
+
+            <div class="coluna-metade">
+                <div class="painel-box">
+                    <div class="cabecalho-painel">
+                        <h2><i class="bi bi-piggy-bank-fill"></i> Poupança da Casa</h2>
+                    </div>
+                    <p class="texto-apoio">Deposite na caixinha coletiva e acompanhe o saldo reserva da república.</p>
+                    <a href="poupanca.html" class="btn-link">Abrir Poupança &rarr;</a>
+                </div>
+            </div>
+
+            <div class="coluna-metade">
+                <div class="painel-box">
+                    <div class="cabecalho-painel">
+                        <h2><i class="bi bi-pin-angle-fill"></i> Mural de Recados</h2>
+                    </div>
+                    <p class="texto-apoio">Leia e publique avisos de faxina, visitas e manutenção para Ana Laura, Luisa e Davi.</p>
+                    <a href="mural.html" class="btn-link">Abrir Mural de Recados &rarr;</a>
+                </div>
+            </div>
+
+            <div class="limpar"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Nosso Lar &copy; 2026 &bull; Ana Laura, Luisa e Davi</p>
+    </footer>
+
+</body>
+</html>
